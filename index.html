@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Focus | Student Weekly Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside>
+            <div class="logo">🎯 <span>ZenFocus</span></div>
+            <ul class="nav-menu">
+                <li class="nav-item active" onclick="showPage('dashboard', this)">
+                    <span>🏠</span> <span>Dashboard</span>
+                </li>
+                <li class="nav-item" onclick="showPage('planner', this)">
+                    <span>📅</span> <span>Weekly Board</span>
+                </li>
+                <li class="nav-item" onclick="showPage('focus', this)">
+                    <span>⏱️</span> <span>Focus Timer</span>
+                </li>
+                <li class="nav-item" onclick="showPage('settings', this)">
+                    <span>⚙️</span> <span>Settings</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <!-- DASHBOARD PAGE -->
+            <section id="dashboard" class="page active">
+                <h1>Scholar Dashboard</h1>
+                <p class="subtitle" id="dashboard-welcome">Stay focused, stay ahead.</p>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Tasks</div>
+                        <div class="stat-value" id="total-tasks-stat">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Today's Load</div>
+                        <div class="stat-value" id="today-tasks-stat">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Productivity Level</div>
+                        <div class="stat-value" style="color: var(--success)">High</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; grid-template-areas: 'main side';">
+                    <div class="stat-card" style="grid-area: main;">
+                        <h3 style="margin-bottom: 20px;">Tasks for Today</h3>
+                        <div id="today-tasks-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="stat-card" style="grid-area: side; background: var(--primary); color: white;">
+                        <h3>Efficiency Tip</h3>
+                        <p style="margin-top: 15px; opacity: 0.9; line-height: 1.5;">Plan your hardest task for your peak energy time. For most students, this is early morning or late evening.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WEEKLY PLANNER PAGE -->
+            <section id="planner" class="page">
+                <h1>Weekly Board</h1>
+                <p class="subtitle">Organize your academic week with time blocks.</p>
+
+                <div class="planner-header">
+                    <div style="display: flex; gap: 10px; width: 100%; flex-wrap: wrap;">
+                        <input type="text" id="planner-input" placeholder="Subject or task name..." style="flex: 2; min-width: 200px;">
+                        <select id="planner-day" style="flex: 1; min-width: 120px;">
+                            <option value="Mon">Monday</option>
+                            <option value="Tue">Tuesday</option>
+                            <option value="Wed">Wednesday</option>
+                            <option value="Thu">Thursday</option>
+                            <option value="Fri">Friday</option>
+                            <option value="Sat">Saturday</option>
+                            <option value="Sun">Sunday</option>
+                        </select>
+                        <button class="primary-btn" onclick="addPlannerTask()">Add to Schedule</button>
+                    </div>
+                </div>
+
+                <div class="planner-board" id="board-container">
+                    <!-- Days dynamically generated -->
+                </div>
+            </section>
+
+            <!-- FOCUS TIMER PAGE -->
+            <section id="focus" class="page">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h1>Focus Workstation</h1>
+                    <p class="subtitle">Enter the flow state by eliminating distractions.</p>
+                </div>
+
+                <div class="focus-zone">
+                    <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 25px;">
+                        <button class="btn-reset" onclick="setTimer(25)">Focus</button>
+                        <button class="btn-reset" onclick="setTimer(5)">Break</button>
+                    </div>
+                    <div class="timer-display" id="timer-val">25:00</div>
+                    <div style="margin-bottom: 30px;">
+                        <button class="timer-btn btn-start" id="start-btn" onclick="toggleTimer()">Start Session</button>
+                        <button class="timer-btn btn-reset" onclick="resetTimer()">Reset</button>
+                    </div>
+                    <p id="timer-status" style="color: var(--text-muted); font-weight: 500;">Ready to begin?</p>
+                </div>
+            </section>
+
+            <!-- SETTINGS PAGE -->
+            <section id="settings" class="page">
+                <h1>Settings</h1>
+                <div class="stat-card" style="margin-top: 20px; max-width: 600px;">
+                    <h3 style="margin-bottom: 20px;">Personalization</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <label style="display: block; font-size: 0.9rem; margin-bottom: 5px;">Student Name</label>
+                            <input type="text" id="setting-name" placeholder="Enter your name" style="width: 100%;">
+                        </div>
+                        <button class="primary-btn" onclick="saveSettings()">Apply Changes</button>
+                        <button class="primary-btn" style="background: var(--danger);" onclick="clearAllData()">Clear All Data</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
